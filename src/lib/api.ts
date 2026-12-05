@@ -2,7 +2,7 @@ import { YTSListResponse, Movie, CacheMap } from '../types/movie';
 import { StoredTorrentRecord, saveTorrentRecordsBatch, saveDownloadedTorrent } from './db';
 import { buildMagnetUri } from './utils';
 
-export const YTS_SITE_URL = 'https://yts.pw';
+export const YTS_SITE_URL = 'https://yts.gg'; // Considered the "offical" yts url
 const YTS_BASE_URL = 'https://movies-api.accel.li/api/v2';
 
 /**

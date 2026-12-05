@@ -75,19 +75,7 @@ function MainApp() {
   // Active top navigation category
   const [activeCategory, setActiveCategory] = useState<string>('all');
 
-  // Load Torbox API key from localStorage on mount
-  useEffect(() => {
-    try {
-      const savedKey = localStorage.getItem('torbox_api_key');
-      if (savedKey) {
-        setTorboxKey(savedKey);
-      }
-    } catch {
-      // Ignore localStorage errors in private browsing
-    }
-  }, []);
-
-  const saveTorboxKey = (newKey: string) => {
+  const saveTorboxKey = useCallback((newKey: string) => {
     setTorboxKey(newKey);
     try {
       if (newKey) {
@@ -98,7 +86,40 @@ function MainApp() {
     } catch {
       // Ignore
     }
-  };
+  }, []);
+
+  // Load Torbox API key from ?key= URL parameter or localStorage on mount
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('key')) {
+        const keyFromUrl = (params.get('key') || '').trim();
+        params.delete('key');
+        const remaining = params.toString();
+        const nextUrl = remaining
+          ? `${window.location.pathname}?${remaining}${window.location.hash}`
+          : `${window.location.pathname || '/'}${window.location.hash}`;
+        window.history.replaceState({}, '', nextUrl);
+
+        if (keyFromUrl) {
+          saveTorboxKey(keyFromUrl);
+          toast({
+            type: 'success',
+            title: 'Torbox Settings Saved',
+            description: 'API Key saved. Hashes will now automatically check Torbox cache status.',
+          });
+          return;
+        }
+      }
+
+      const savedKey = localStorage.getItem('torbox_api_key');
+      if (savedKey) {
+        setTorboxKey(savedKey);
+      }
+    } catch {
+      // Ignore localStorage / history errors in restricted environments
+    }
+  }, [saveTorboxKey, toast]);
  
   // Dynamic document title for search indexing and user navigation
   useEffect(() => {

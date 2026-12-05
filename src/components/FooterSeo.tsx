@@ -1,5 +1,9 @@
 import React, { useState } from 'react';
 import { Film, Zap, Shield, Sparkles, ChevronDown, ChevronUp, ExternalLink, HelpCircle } from 'lucide-react';
+import { YTS_SITE_URL } from '../lib/api';
+
+const YTS_DMCA_URL = `${YTS_SITE_URL}/dmca`;
+const YTS_API_DOCS_URL = `${YTS_SITE_URL}/api`;
 
 export function FooterSeo() {
   const [isFaqOpen, setIsFaqOpen] = useState(true);
@@ -127,7 +131,7 @@ export function FooterSeo() {
           <div className="flex items-center justify-between flex-wrap gap-2">
             <h3 className="font-medium text-neutral-300">DMCA, Copyright &amp; Fair Use Policy</h3>
             <a
-              href="https://yts.mx/dmca"
+              href={YTS_DMCA_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 underline font-medium transition-colors"
@@ -145,12 +149,12 @@ export function FooterSeo() {
           <p className="leading-relaxed text-neutral-500">
             Because all indexed movie titles, torrent hashes, and metadata originate directly from the public YTS catalog, copyright holders and authorized representatives requesting removal of content or notification of claimed infringement should submit requests directly to the source index via the{' '}
             <a
-              href="https://yts.mx/dmca"
+              href={YTS_DMCA_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="text-neutral-300 hover:text-emerald-400 underline font-medium"
             >
-              Official YTS DMCA Takedown Portal (yts.mx/dmca)
+              Official YTS DMCA Takedown Portal (yts.pw/dmca)
             </a>
             .
           </p>
@@ -165,7 +169,7 @@ export function FooterSeo() {
           </div>
           <div className="flex items-center gap-4 flex-wrap">
             <a
-              href="https://yts.mx/dmca"
+              href={YTS_DMCA_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-emerald-400 transition-colors inline-flex items-center gap-1 text-neutral-300 font-medium"
@@ -197,7 +201,7 @@ export function FooterSeo() {
               <ExternalLink className="w-3 h-3 text-neutral-500" />
             </a>
             <a
-              href="https://yts.gg/api"
+              href={YTS_API_DOCS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-emerald-400 transition-colors inline-flex items-center gap-1"

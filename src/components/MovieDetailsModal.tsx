@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { Movie, Torrent, CacheMap } from '../types/movie';
 import { StoredTorrentRecord } from '../lib/db';
-import { fetchMovieDetailsFromFrontend } from '../lib/api';
+import { fetchMovieDetailsFromFrontend, YTS_SITE_URL } from '../lib/api';
 import { buildMagnetUri } from '../lib/utils';
 import { useIsMobile } from '../hooks/use-mobile';
 import { useToast } from './Toast';
@@ -555,7 +555,7 @@ export function MovieDetailsModal({
               </span>
               <span className="text-neutral-600">·</span>
               <a
-                href="https://yts.mx/dmca"
+                href={`${YTS_SITE_URL}/dmca`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-emerald-400 text-neutral-400 underline inline-flex items-center gap-1 text-[11px] transition-colors"
